@@ -24,6 +24,30 @@
           "value": "五条不等式在所述范围内的一致有效性可给出与观测方数目无关的经典下界，从而利用单体和双体观测量的求和检测贝尔非局域性。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible party count is N = 4. Empty L cannot carry mass one. Individual zero weights and zero response entries are allowed, and the inequality permits equality.",
+        "correspondence": {
+          "conclusion": "For every row in Fin 5 and every model satisfying these premises, the corresponding affine Bell value with its listed constant is at least zero.",
+          "correspondence": "Relabel parties 1 through N as Fin N and rows 1 through 5 as Fin 5. The finite weights instantiate local mixtures, and Finset.univ.erase i supplies precisely the ordered distinct-party pairs of Eq. (7).",
+          "definitions": "Equations (3), (6) and (7) give the local mixture and marginal sums. Equations (14)–(20) prescribe the coordinate order, the five symmetrizations and the affine Bell expression.",
+          "hypotheses": "N is a natural party count above three. Each party has two inputs and three outcomes. The finite hidden-label weights and all party- and input-specific responses are nonnegative and sum to one on their respective domains.",
+          "reviewer": "site-review-CTvor0-y35FNoQsDGDBc0HzWFHF5FdjutSmXja_mzsU",
+          "scope": "The frozen proposition covers the local validity of the exact Table III constants for N > 3 using finite local data. Quantum violation, attainment and facetness are independent of this validity statement.",
+          "source_statement": "ArXiv v1 §III.A, bottom of p. 5 through the left column of p. 6, proposes the five Table III families for N > 3 and asks for validity of each at general N."
+        },
+        "dependencies": "The target uses Mathlib for reals, finite sums and literal tuples. TrureTuring is the cited later proof dependency. The paper’s §II.B convex-hull description explains the classical finite representation.",
+        "domains": "The hidden labels form an arbitrary finite Type with Fintype L. The parties, inputs and outcomes use Fin N, Fin 2 and Fin 3. Weights, responses and coefficients take real values.",
+        "evidence": {
+          "audit_sha256": "62f0c8717372d8ee179813eb899a0fe05c35a42744d199ef5af6609d69a70096",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2ba7dfaed9eda1451106d68c9cd0fb79c8fea9c97fe56de6657fff15a681ea5"
+        },
+        "nonvacuity": "For every admissible N, a singleton label of weight one and the response that always outputs 2 satisfy the premises. The row domain contains the five listed rows.",
+        "preparer": "site-publication-e9f32e8baeae33492273c35eb5df45f8b3e55987",
+        "reviewer": "site-review-CTvor0-y35FNoQsDGDBc0HzWFHF5FdjutSmXja_mzsU",
+        "source_sha256": "75bac5e85a7a44c63efa9730880a9dc763344d8990e183fbe25190ec7d4801fe",
+        "target_digest": "91290fdd3fdcc1e1cc4af858d037946db341a13f4a3b867f5b5349c4da63d4bb"
+      },
       "source": {
         "authors": [
           "Albert Aloy",
@@ -37,7 +61,7 @@
         "revision": "e9f32e8baeae33492273c35eb5df45f8b3e55987",
         "sha256": "75bac5e85a7a44c63efa9730880a9dc763344d8990e183fbe25190ec7d4801fe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "91290fdd3fdcc1e1cc4af858d037946db341a13f4a3b867f5b5349c4da63d4bb"
     }
   }
