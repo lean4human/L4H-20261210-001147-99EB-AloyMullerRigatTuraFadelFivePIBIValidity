@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove that, for every integer $N>3$ and every finite local hidden-variable model as specified below, the Bell inequality in Eq. (20)\n$$B=\\alpha_1\\widetilde P_0+\\alpha_2\\widetilde P_{00}+\\alpha_3\\widetilde P_{01}+\\alpha_4\\widetilde P_{10}+\\alpha_5\\widetilde P_{11}+\\beta_c\\ge0$$\nholds for every coefficient row of Table III.",
+      "id": "universal-validity",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ (k : Fin 5) (N : Nat), 3 < N →\n  ∀ (L : Type) [Fintype L] (w : L → Real)\n    (p : L → Fin N → Fin 2 → Fin 3 → Real),\n  (∀ l, 0 ≤ w l) → ∑ l, w l = 1 → (∀ l i x a, 0 ≤ p l i x a) →\n  (∀ l i x, ∑ a, p l i x a = 1) → 0 ≤ AloyPIBI.bell w p (AloyPIBI.table k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N>3$ be an integer. Each of the $N$ parties $i$ has two measurement inputs $x\\in\\{0,1\\}$ and three possible outcomes $a\\in\\{0,1,2\\}$. Use the finite local hidden-variable representation of the classical correlations in Eq. (3), with a finite set $L$ of hidden variables, weights $w_\\lambda\\in\\mathbb R$ and local response probabilities $p_{\\lambda,i}(a\\mid x)\\in\\mathbb R$. Require",
+      "id": "scenario-and-domains",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ (k : Fin 5) (N : Nat), 3 < N →\n  ∀ (L : Type) [Fintype L] (w : L → Real)\n    (p : L → Fin N → Fin 2 → Fin 3 → Real),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$w_\\lambda\\ge0,\\qquad \\sum_{\\lambda\\in L}w_\\lambda=1,$$",
+      "id": "hidden-weights",
+      "lean_fragment": "(∀ l, 0 ≤ w l) → ∑ l, w l = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p_{\\lambda,i}(a\\mid x)\\ge0,\\qquad \\sum_{a=0}^{2}p_{\\lambda,i}(a\\mid x)=1$$\nfor every $\\lambda,i,x,a$ in their respective domains. Conditional on $\\lambda$ the parties' response probabilities factorize. The response probabilities may vary with the party. Define the permutationally invariant one- and two-party observables of Eqs. (6)–(7) by",
+      "id": "local-response-probabilities",
+      "lean_fragment": "(∀ l i x a, 0 ≤ p l i x a) →\n  (∀ l i x, ∑ a, p l i x a = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$P_{a\\mid x}=\\sum_{\\lambda\\in L}w_\\lambda\\sum_{i=1}^{N}p_{\\lambda,i}(a\\mid x),$$",
+      "id": "one-party-marginal",
+      "lean_fragment": "noncomputable def AloyPIBI.P1 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real)\n    (a : Fin 3) (x : Fin 2) : Real := ∑ l, w l * ∑ i, p l i x a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$P_{ab\\mid xy}=\\sum_{\\lambda\\in L}w_\\lambda\\sum_{i=1}^{N}\\sum_{\\substack{1\\le j\\le N\\\\j\\ne i}}p_{\\lambda,i}(a\\mid x)p_{\\lambda,j}(b\\mid y).$$\nThe two-party sum runs over ordered pairs of distinct parties.",
+      "id": "ordered-two-party-marginal",
+      "lean_fragment": "noncomputable def AloyPIBI.P2 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real)\n    (a b : Fin 3) (x y : Fin 2) : Real :=\n  ∑ l, w l * ∑ i, ∑ j ∈ Finset.univ.erase i, p l i x a * p l j y b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the $(N,2,3)$ Bell scenario, define the five symmetrized observables of Eqs. (14)–(18) by\n$$\\begin{aligned}\n\\widetilde P_0&=P_{0\\mid0}+P_{0\\mid1}+P_{1\\mid0}+P_{1\\mid1},\\\\\n\\widetilde P_{00}&=P_{00\\mid00}+P_{00\\mid11}+P_{11\\mid00}+P_{11\\mid11},\\\\\n\\widetilde P_{01}&=P_{01\\mid01}+P_{10\\mid01},\\\\\n\\widetilde P_{10}&=P_{00\\mid01}+P_{11\\mid01},\\\\\n\\widetilde P_{11}&=P_{01\\mid00}+P_{01\\mid11}.\n\\end{aligned}$$",
+      "id": "five-symmetrizations",
+      "lean_fragment": "noncomputable def AloyPIBI.Pt0 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real) : Real :=\n  AloyPIBI.P1 w p 0 0 + AloyPIBI.P1 w p 0 1 + AloyPIBI.P1 w p 1 0 + AloyPIBI.P1 w p 1 1\nnoncomputable def AloyPIBI.Pt00 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real) : Real :=\n  AloyPIBI.P2 w p 0 0 0 0 + AloyPIBI.P2 w p 0 0 1 1 + AloyPIBI.P2 w p 1 1 0 0 + AloyPIBI.P2 w p 1 1 1 1\nnoncomputable def AloyPIBI.Pt01 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real) : Real :=\n  AloyPIBI.P2 w p 0 1 0 1 + AloyPIBI.P2 w p 1 0 0 1\nnoncomputable def AloyPIBI.Pt10 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real) : Real :=\n  AloyPIBI.P2 w p 0 0 0 1 + AloyPIBI.P2 w p 1 1 0 1\nnoncomputable def AloyPIBI.Pt11 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real) : Real :=\n  AloyPIBI.P2 w p 0 1 0 0 + AloyPIBI.P2 w p 0 1 1 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that, for every integer $N>3$ and every finite local hidden-variable model as specified below, the Bell inequality in Eq. (20)\n$$B=\\alpha_1\\widetilde P_0+\\alpha_2\\widetilde P_{00}+\\alpha_3\\widetilde P_{01}+\\alpha_4\\widetilde P_{10}+\\alpha_5\\widetilde P_{11}+\\beta_c\\ge0$$\nholds for every coefficient row of Table III.",
+      "id": "bell-expression",
+      "lean_fragment": "noncomputable def AloyPIBI.bell (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real)\n    (c : Fin 6 → Real) : Real :=\n  c 0 * AloyPIBI.Pt0 w p + c 1 * AloyPIBI.Pt00 w p + c 2 * AloyPIBI.Pt01 w p +\n    c 3 * AloyPIBI.Pt10 w p + c 4 * AloyPIBI.Pt11 w p + c 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\begin{array}{c|rrrrrr}\n k&\\alpha_1&\\alpha_2&\\alpha_3&\\alpha_4&\\alpha_5&\\beta_c\\\\\\hline\n 1&1&1&0&-2&0&0\\\\\n 2&1&1&-2&-2&2&0\\\\\n 3&-2&1&2&2&0&4\\\\\n 4&-6&1&4&4&2&12\\\\\n 5&-6&1&4&0&0&24\n\\end{array}$$",
+      "id": "table-iii",
+      "lean_fragment": "def AloyPIBI.table : Fin 5 → Fin 6 → Real :=\n  ![![1,1,0,-2,0,0], ![1,1,-2,-2,2,0], ![-2,1,2,2,0,4],\n    ![-6,1,4,4,2,12], ![-6,1,4,0,0,24]]\n\ndef wishpool_target_prop : Prop := ∀ (k : Fin 5) (N : Nat), 3 < N →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e9f32e8baeae33492273c35eb5df45f8b3e55987",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states uniform nonnegativity for all five Table III rows, every N greater than three, and every normalized finite local hidden-variable model.",
+      "credit": "Albert Aloy, Guillem Müller-Rigat, Jordi Tura and Matteo Fadel proposed the five families in arXiv:2406.11792v1. They refer to [35, 36] for row 1. The fixed TrureTuring result supplies a proof of the full finite-model proposition.",
+      "motivation": "These five proposed inequalities give local bounds for arbitrarily many parties using sums of one- and two-party marginals from two measurements with three outcomes.",
+      "statement": "In the $(N,2,3)$ Bell scenario, define the five symmetrized observables of Eqs. (14)–(18) by\n$$\\begin{aligned}\n\\widetilde P_0&=P_{0\\mid0}+P_{0\\mid1}+P_{1\\mid0}+P_{1\\mid1},\\\\\n\\widetilde P_{00}&=P_{00\\mid00}+P_{00\\mid11}+P_{11\\mid00}+P_{11\\mid11},\\\\\n\\widetilde P_{01}&=P_{01\\mid01}+P_{10\\mid01},\\\\\n\\widetilde P_{10}&=P_{00\\mid01}+P_{11\\mid01},\\\\\n\\widetilde P_{11}&=P_{01\\mid00}+P_{01\\mid11}.\n\\end{aligned}$$\n\nProve or disprove that, for every integer $N>3$ and every finite local hidden-variable model as specified below, the Bell inequality in Eq. (20)\n$$B=\\alpha_1\\widetilde P_0+\\alpha_2\\widetilde P_{00}+\\alpha_3\\widetilde P_{01}+\\alpha_4\\widetilde P_{10}+\\alpha_5\\widetilde P_{11}+\\beta_c\\ge0$$\nholds for every coefficient row of Table III.\n$$\\begin{array}{c|rrrrrr}\n k&\\alpha_1&\\alpha_2&\\alpha_3&\\alpha_4&\\alpha_5&\\beta_c\\\\\\hline\n 1&1&1&0&-2&0&0\\\\\n 2&1&1&-2&-2&2&0\\\\\n 3&-2&1&2&2&0&4\\\\\n 4&-6&1&4&4&2&12\\\\\n 5&-6&1&4&0&0&24\n\\end{array}$$",
+      "title": "Validity of the five three-outcome permutationally invariant Bell inequalities of Aloy–Müller-Rigat–Tura–Fadel"
+    },
+    "zh": {
+      "contribution": "冻结命题将局域有效性写成同一全称命题，对每个大于三的观测方数目、每个归一化的有限局域隐藏变量模型，表 III 的五行均给出非负贝尔值。",
+      "credit": "Albert Aloy、Guillem Müller-Rigat、Jordi Tura 与 Matteo Fadel 在 arXiv:2406.11792v1 提出这五族不等式，并把第 1 行的论证指向参考文献 [35, 36]。固定 TrureTuring 声明给出所录有限模型命题的完整证明。",
+      "motivation": "这五条候选不等式用单体和双体边缘概率之和检验贝尔非局域性。每个观测方有两种测量输入和三种可能结果，参与方数目可任取于命题所述范围。",
+      "statement": "在 $(N,2,3)$ 贝尔场景中，按式 (14)–(18) 定义五个对称化后的观测量\n$$\\begin{aligned}\n\\widetilde P_0&=P_{0\\mid0}+P_{0\\mid1}+P_{1\\mid0}+P_{1\\mid1},\\\\\n\\widetilde P_{00}&=P_{00\\mid00}+P_{00\\mid11}+P_{11\\mid00}+P_{11\\mid11},\\\\\n\\widetilde P_{01}&=P_{01\\mid01}+P_{10\\mid01},\\\\\n\\widetilde P_{10}&=P_{00\\mid01}+P_{11\\mid01},\\\\\n\\widetilde P_{11}&=P_{01\\mid00}+P_{01\\mid11}.\n\\end{aligned}$$\n\n证明或否证，对每个整数 $N>3$ 及满足下述条件的任意有限局域隐藏变量模型，式 (20) 的贝尔不等式\n$$B=\\alpha_1\\widetilde P_0+\\alpha_2\\widetilde P_{00}+\\alpha_3\\widetilde P_{01}+\\alpha_4\\widetilde P_{10}+\\alpha_5\\widetilde P_{11}+\\beta_c\\ge0$$\n对表 III 的每一组系数均成立。\n$$\\begin{array}{c|rrrrrr}\n k&\\alpha_1&\\alpha_2&\\alpha_3&\\alpha_4&\\alpha_5&\\beta_c\\\\\\hline\n 1&1&1&0&-2&0&0\\\\\n 2&1&1&-2&-2&2&0\\\\\n 3&-2&1&2&2&0&4\\\\\n 4&-6&1&4&4&2&12\\\\\n 5&-6&1&4&0&0&24\n\\end{array}$$",
+      "title": "Aloy–Müller-Rigat–Tura–Fadel 的五条三结果置换不变贝尔不等式的有效性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001147-99EB-AloyMullerRigatTuraFadelFivePIBIValidity",
+  "review_scope": {
+    "boundary_cases": "The first admissible party count is N = 4. Empty L cannot carry mass one. Individual zero weights and zero response entries are allowed, and the inequality permits equality.",
+    "correspondence": {
+      "conclusion": "For every row in Fin 5 and every model satisfying these premises, the corresponding affine Bell value with its listed constant is at least zero.",
+      "correspondence": "Relabel parties 1 through N as Fin N and rows 1 through 5 as Fin 5. The finite weights instantiate local mixtures, and Finset.univ.erase i supplies precisely the ordered distinct-party pairs of Eq. (7).",
+      "definitions": "Equations (3), (6) and (7) give the local mixture and marginal sums. Equations (14)–(20) prescribe the coordinate order, the five symmetrizations and the affine Bell expression.",
+      "hypotheses": "N is a natural party count above three. Each party has two inputs and three outcomes. The finite hidden-label weights and all party- and input-specific responses are nonnegative and sum to one on their respective domains.",
+      "reviewer": "site-review-CTvor0-y35FNoQsDGDBc0HzWFHF5FdjutSmXja_mzsU",
+      "scope": "The frozen proposition covers the local validity of the exact Table III constants for N > 3 using finite local data. Quantum violation, attainment and facetness are independent of this validity statement.",
+      "source_statement": "ArXiv v1 §III.A, bottom of p. 5 through the left column of p. 6, proposes the five Table III families for N > 3 and asks for validity of each at general N."
+    },
+    "dependencies": "The target uses Mathlib for reals, finite sums and literal tuples. TrureTuring is the cited later proof dependency. The paper’s §II.B convex-hull description explains the classical finite representation.",
+    "domains": "The hidden labels form an arbitrary finite Type with Fintype L. The parties, inputs and outcomes use Fin N, Fin 2 and Fin 3. Weights, responses and coefficients take real values.",
+    "nonvacuity": "For every admissible N, a singleton label of weight one and the response that always outputs 2 satisfy the premises. The row domain contains the five listed rows.",
+    "preparer": "site-publication-e9f32e8baeae33492273c35eb5df45f8b3e55987",
+    "reviewer": "site-review-CTvor0-y35FNoQsDGDBc0HzWFHF5FdjutSmXja_mzsU",
+    "source_sha256": "75bac5e85a7a44c63efa9730880a9dc763344d8990e183fbe25190ec7d4801fe",
+    "target_digest": "91290fdd3fdcc1e1cc4af858d037946db341a13f4a3b867f5b5349c4da63d4bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Albert Aloy",
+      "Guillem Müller-Rigat",
+      "Jordi Tura",
+      "Matteo Fadel"
+    ],
+    "locator": "arXiv:2406.11792v1, §III.A, pp. 5–6, Eqs. (14)–(20), the last paragraph of p. 5 continuing onto p. 6, and Table III (all five rows).",
+    "path": "README.md",
+    "prior_credit": "The four paper authors proposed the five coefficient families. The source points to companion references [35,36] for the validity argument for row #1, and leaves the joint arbitrary-N validity question, including rows #2–#5, open in this version. The cited TrureTuring declaration proves the complete five-row claim for N > 3 in the finite local hidden-variable formulation.",
+    "revision": "e9f32e8baeae33492273c35eb5df45f8b3e55987",
+    "sha256": "75bac5e85a7a44c63efa9730880a9dc763344d8990e183fbe25190ec7d4801fe"
+  },
+  "source_digest": "75bac5e85a7a44c63efa9730880a9dc763344d8990e183fbe25190ec7d4801fe",
+  "sources": {
+    "README.md": {
+      "sha256": "75bac5e85a7a44c63efa9730880a9dc763344d8990e183fbe25190ec7d4801fe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nvariable {N : Nat} {L : Type} [Fintype L]\n\nnoncomputable def AloyPIBI.P1 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real)\n    (a : Fin 3) (x : Fin 2) : Real := ∑ l, w l * ∑ i, p l i x a\n\nnoncomputable def AloyPIBI.P2 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real)\n    (a b : Fin 3) (x y : Fin 2) : Real :=\n  ∑ l, w l * ∑ i, ∑ j ∈ Finset.univ.erase i, p l i x a * p l j y b\n\nnoncomputable def AloyPIBI.Pt0 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real) : Real :=\n  AloyPIBI.P1 w p 0 0 + AloyPIBI.P1 w p 0 1 + AloyPIBI.P1 w p 1 0 + AloyPIBI.P1 w p 1 1\nnoncomputable def AloyPIBI.Pt00 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real) : Real :=\n  AloyPIBI.P2 w p 0 0 0 0 + AloyPIBI.P2 w p 0 0 1 1 + AloyPIBI.P2 w p 1 1 0 0 + AloyPIBI.P2 w p 1 1 1 1\nnoncomputable def AloyPIBI.Pt01 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real) : Real :=\n  AloyPIBI.P2 w p 0 1 0 1 + AloyPIBI.P2 w p 1 0 0 1\nnoncomputable def AloyPIBI.Pt10 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real) : Real :=\n  AloyPIBI.P2 w p 0 0 0 1 + AloyPIBI.P2 w p 1 1 0 1\nnoncomputable def AloyPIBI.Pt11 (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real) : Real :=\n  AloyPIBI.P2 w p 0 1 0 0 + AloyPIBI.P2 w p 0 1 1 1\nnoncomputable def AloyPIBI.bell (w : L → Real) (p : L → Fin N → Fin 2 → Fin 3 → Real)\n    (c : Fin 6 → Real) : Real :=\n  c 0 * AloyPIBI.Pt0 w p + c 1 * AloyPIBI.Pt00 w p + c 2 * AloyPIBI.Pt01 w p +\n    c 3 * AloyPIBI.Pt10 w p + c 4 * AloyPIBI.Pt11 w p + c 5\n\ndef AloyPIBI.table : Fin 5 → Fin 6 → Real :=\n  ![![1,1,0,-2,0,0], ![1,1,-2,-2,2,0], ![-2,1,2,2,0,4],\n    ![-6,1,4,4,2,12], ![-6,1,4,0,0,24]]\n\ndef wishpool_target_prop : Prop := ∀ (k : Fin 5) (N : Nat), 3 < N →\n  ∀ (L : Type) [Fintype L] (w : L → Real)\n    (p : L → Fin N → Fin 2 → Fin 3 → Real),\n  (∀ l, 0 ≤ w l) → ∑ l, w l = 1 → (∀ l i x a, 0 ≤ p l i x a) →\n  (∀ l i x, ∑ a, p l i x a = 1) → 0 ≤ AloyPIBI.bell w p (AloyPIBI.table k)\n",
+    "state": "preparing",
+    "target_digest": "91290fdd3fdcc1e1cc4af858d037946db341a13f4a3b867f5b5349c4da63d4bb"
+  },
+  "target_id": "proposition"
+}
