@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N = 4 is included and N = 3 is excluded. Equality at zero is permitted by the weak order on the real Bell value.",
+      "clause": "universal-validity",
+      "conclusion": "Each Table III row must have Bell value at least zero on every admissible model. The Lean expression is 0 ≤ AloyPIBI.bell w p (AloyPIBI.table k).",
+      "definitions": "The proposition uses the literal Bell expression and the matching finite table. The natural number N indexes all parties through Fin N.",
+      "dependencies": "This proposition depends on the real Bell expression, the explicit tuple table, finite sums and normalized local data. Table II explains the paper’s deterministic viewpoint.",
+      "hypotheses": "The threshold 3 < N precedes the model parameters. Four premises impose weight and response nonnegativity and their respective normalizations.",
+      "nonvacuity": "At N = 4, one hidden label of weight one and outcome 2 with probability one at both inputs satisfy the premises. Each row index is available.",
+      "quantifiers": "The target is universal in the five row indices, N, the finite type L and both real-valued probability functions. The order of these universal choices preserves their scope.",
+      "scope_and_credit": "Aloy, Müller-Rigat, Tura and Fadel put forward the five families in arXiv v1. The companion references are credited for the first row and TrureTuring supplies the frozen five-row proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Integer N > 3 and natural 3 < N identify the same party counts. Outcomes 0, 1 and 2 are available, including the outcome absent from the symmetrized coordinates.",
+      "clause": "scenario-and-domains",
+      "conclusion": "The quantified domains are exactly those used to evaluate the five coefficient rows. Response probabilities can vary by party and input.",
+      "definitions": "The two inputs are Fin 2 and the three outcomes are Fin 3. The participants 1 through N in the manuscript are relabelled by Fin N in Lean.",
+      "dependencies": "The local model uses Fintype L, Fin N, Fin 2, Fin 3 and Real. The source identifies the same classical correlations with the convex hull of finitely many local deterministic strategies in §II.B.",
+      "hypotheses": "Paper Eq. (3) is represented by a finite mixture of local responses, with the factors depending on the same hidden label and the relevant party.",
+      "nonvacuity": "A singleton hidden type and deterministic local responses at every party give an admissible model for every allowed N.",
+      "quantifiers": "For each natural N greater than three, all finite hidden types, all real weights and all party-dependent response functions are quantified.",
+      "scope_and_credit": "The finite representation follows the frozen TrureTuring problem convention and the local-polytope description in the authors’ Eq. (3) and §II.B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Some weights may vanish. If L is empty, the empty sum equals zero and the mass-one hypothesis rules that case out.",
+      "clause": "hidden-weights",
+      "conclusion": "These weights form the convex mixture entering both P1 and P2, whose linear Bell inequality is assessed on each admissible model.",
+      "definitions": "The function w assigns a real scalar to each label. The explicit Fintype L supplies the finite sum used for normalization.",
+      "dependencies": "The hidden-variable distribution of Eq. (3) appears here as finite convex coefficients. P1 and P2 use the same w and sum over the same L.",
+      "hypotheses": "The two weight premises are 0 ≤ w l for every label and total mass one, exactly the two requirements in the frozen formula.",
+      "nonvacuity": "A single label carrying weight one realizes both weight premises for every admissible party count.",
+      "quantifiers": "The sign constraint applies to each label l in L. The total weight ranges over all labels of the arbitrary finite type.",
+      "scope_and_credit": "The local mixture is the paper’s classical model as described in §II.A–B. The Lean hypotheses specify its finite representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero response probabilities and point masses satisfy the requirements. Outcome 2 contributes to the normalization along with outcomes 0 and 1.",
+      "clause": "local-response-probabilities",
+      "conclusion": "All permissible stochastic responses enter the validity claim, including deterministic and party-dependent choices.",
+      "definitions": "The frozen function p has ordered arguments l, i, x, a. The display p with subscript lambda,i and conditional arguments a given x denotes this same response.",
+      "dependencies": "The response premises use the full Fin 3 sum. The pointwise local distributions then yield the one-party and ordered two-party marginals of Eq. (3).",
+      "hypotheses": "Each entry is nonnegative and each three-outcome row has mass one. Conditional factorization is encoded by the product of local factors in P2.",
+      "nonvacuity": "Assigning probability one to outcome 2 and zero to 0 and 1 at every input gives normalized, nonnegative response rows.",
+      "quantifiers": "Nonnegativity holds for every tuple l, i, x, a. For each l, i and x, normalization sums over the bound outcome a.",
+      "scope_and_credit": "The response distribution comes from the authors’ local model on p. 2. The frozen formulation keeps its outcome probabilities even when only outcomes 0 and 1 appear in the five coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The party sum includes the first and last participants. Observables are total sums and can exceed one.",
+      "clause": "one-party-marginal",
+      "conclusion": "The one-body observable used in Pt0 is the sum of the mixed one-party marginals. Its scale is the ordinary party count scale.",
+      "definitions": "P1 is the sum over l of w l times the unnormalized sum over i of p l i x a. This is the finite-mixture reading of Eq. (6).",
+      "dependencies": "Equation (6) supplies the party sum and Eq. (3) supplies the shared distribution. Normalization of the other parties leaves the local factor for i.",
+      "hypotheses": "The target supplies a finite label type and local responses with normalized nonnegative mass at every input and party.",
+      "nonvacuity": "A deterministic outcome-0 strategy at input 0 with a single unit-weight label gives the one-body observable P0|0 equal to N.",
+      "quantifiers": "For any outcome a and input x, P1 sums over all labels and over all parties at each label.",
+      "scope_and_credit": "The observable is Eq. (6) of Aloy et al., with finite weights made explicit by the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal terms are excluded even when the settings or outcomes coincide. Both ordered pairs (i,j) and (j,i) occur.",
+      "clause": "ordered-two-party-marginal",
+      "conclusion": "This implements the summed two-party marginal of Eq. (7) with the exact scaling of ordered pairs.",
+      "definitions": "P2 multiplies p l i x a by p l j y b at fixed l. Finset.univ.erase i implements the inner sum over distinct second parties.",
+      "dependencies": "Equations (3) and (7) determine the mixed marginal and index condition. Equation (9) and Table II reflect the diagonal exclusion on deterministic strategies.",
+      "hypotheses": "Locality supplies the conditional product and the shared mixture supplies w l. Party-dependent probabilities are allowed throughout.",
+      "nonvacuity": "At N = 4, one unit-weight hidden label with deterministic outcome 0 gives P00|00 = 12, accounting for all ordered distinct pairs.",
+      "quantifiers": "For each hidden label and each first party i, the second party j ranges over every participant except i. Inputs x,y and outcomes a,b follow the ordered pair.",
+      "scope_and_credit": "The authors define the two-body observable on p. 3. The frozen code spells out its response factors and the ordered summation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Terms whose settings agree still use distinct parties in P2. Outcome 2 remains available in the model even though these sums use outcome labels 0 and 1.",
+      "clause": "five-symmetrizations",
+      "conclusion": "Pt0 is the first Bell coordinate, followed in order by Pt00, Pt01, Pt10 and Pt11. Pt11 selects outcomes 01 at inputs 00 and 11.",
+      "definitions": "The terms in Pt0, Pt00, Pt01, Pt10 and Pt11 match Eqs. (14)–(18). In particular Pt01 uses outcomes 01 and 10 at input 01, and Pt10 uses outcomes 00 and 11 at input 01.",
+      "dependencies": "The coordinate definitions use only P1 and P2. The one-body terms and two-body index order can also be read against Table II.",
+      "hypotheses": "The five sums are evaluated on the local observables defined with all parties and ordered distinct pairs. The coordinate definitions add no constraints to the local response functions.",
+      "nonvacuity": "Every admissible deterministic model defines all five coordinates. With outcome 2 fixed at both inputs, their values all equal zero.",
+      "quantifiers": "Each of the five symmetrized observables is evaluated for the same N, weight function and party response function.",
+      "scope_and_credit": "These are the authors’ relabeling-symmetrized coordinates of §III.A, in the same printed order and with the same multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at zero meets validity. The affine constant is added once per Bell value, including rows with zero constant.",
+      "clause": "bell-expression",
+      "conclusion": "The required inequality is nonnegativity of the affine Bell value, which is the direction printed in Eq. (20).",
+      "definitions": "The first five coefficients multiply the five coordinates in Eq. (19) in order. The sixth coefficient is the additive constant beta_c.",
+      "dependencies": "The expression depends on the five symmetrizations from Eqs. (14)–(18) and a vector of six real coefficients.",
+      "hypotheses": "The value is formed on the finite local model of the assumptions. Its coefficient row is prescribed by Table III.",
+      "nonvacuity": "For the all-outcome-2 strategy the five observables vanish and the Bell value reduces to the sixth coefficient in each listed row.",
+      "quantifiers": "One coefficient row is chosen for each instance of bell. The target then ranges over every k in Fin 5.",
+      "scope_and_credit": "Equation (20) gives the authors’ Bell expression. The registered claim concerns validity for the listed constants. Attainment and facetness are separate questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin indices 0 and 4 correspond to printed rows 1 and 5. In row 5 the fourth and fifth coefficients are zero and the final constant is 24.",
+      "clause": "table-iii",
+      "conclusion": "The target asserts validity of each row of the table, with both endpoints of the row enumeration represented.",
+      "definitions": "The literal tuples are (1,1,0,-2,0,0), (1,1,-2,-2,2,0), (-2,1,2,2,0,4), (-6,1,4,4,2,12), and (-6,1,4,0,0,24), in Table III order.",
+      "dependencies": "The k-th tuple is passed to bell, which interprets positions 0 through 4 as the observable coefficients and position 5 as the constant.",
+      "hypotheses": "Every table row uses the same local-model premises and the same strict N > 3 threshold.",
+      "nonvacuity": "Each literal row exists independently of N. The same singleton-label deterministic model instantiates all five inequalities.",
+      "quantifiers": "The row index k ranges over Fin 5 and the coefficient tuple has six positions indexed by Fin 6.",
+      "scope_and_credit": "The five rows are the authors’ Table III. The v1 source cites companion works for the local validity of row 1 and asks for the general validity argument.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2ba7dfaed9eda1451106d68c9cd0fb79c8fea9c97fe56de6657fff15a681ea5",
+  "repository": "lean4human/L4H-20261210-001147-99EB-AloyMullerRigatTuraFadelFivePIBIValidity",
+  "reviewer_operation": "site-review-CTvor0-y35FNoQsDGDBc0HzWFHF5FdjutSmXja_mzsU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript is traced from the original validity question and Table III through the local mixture, all model quantifiers and normalizations, the one-party and ordered two-party marginal sums, all five symmetrized coordinates, and the affine nonnegativity conclusion. The paper describes the finite local polytope as the convex hull of its deterministic strategies, so each classical correlation in this fixed finite scenario admits a finite hidden-label representation. The separate questions about quantum violation and about faces of the polytope have their own conditions. The row 1 companion reference and the later frozen upstream result have distinct credit.",
+  "source_digest": "75bac5e85a7a44c63efa9730880a9dc763344d8990e183fbe25190ec7d4801fe",
+  "target_id": "proposition"
+}
