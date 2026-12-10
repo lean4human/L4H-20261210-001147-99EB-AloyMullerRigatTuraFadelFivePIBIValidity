@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001147-99EB-AloyMullerRigatTuraFadelFivePIBIValidity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the $(N,2,3)$ Bell scenario, define the five symmetrized observables of Eqs. (14)–(18) by\n$$\\begin{aligned}\n\\widetilde P_0&=P_{0\\mid0}+P_{0\\mid1}+P_{1\\mid0}+P_{1\\mid1},\\\\\n\\widetilde P_{00}&=P_{00\\mid00}+P_{00\\mid11}+P_{11\\mid00}+P_{11\\mid11},\\\\\n\\widetilde P_{01}&=P_{01\\mid01}+P_{10\\mid01},\\\\\n\\widetilde P_{10}&=P_{00\\mid01}+P_{11\\mid01},\\\\\n\\widetilde P_{11}&=P_{01\\mid00}+P_{01\\mid11}.\n\\end{aligned}$$\n\nProve or disprove that, for every integer $N>3$ and every finite local hidden-variable model as specified below, the Bell inequality in Eq. (20)\n$$B=\\alpha_1\\widetilde P_0+\\alpha_2\\widetilde P_{00}+\\alpha_3\\widetilde P_{01}+\\alpha_4\\widetilde P_{10}+\\alpha_5\\widetilde P_{11}+\\beta_c\\ge0$$\nholds for every coefficient row of Table III.\n$$\\begin{array}{c|rrrrrr}\n k&\\alpha_1&\\alpha_2&\\alpha_3&\\alpha_4&\\alpha_5&\\beta_c\\\\\\hline\n 1&1&1&0&-2&0&0\\\\\n 2&1&1&-2&-2&2&0\\\\\n 3&-2&1&2&2&0&4\\\\\n 4&-6&1&4&4&2&12\\\\\n 5&-6&1&4&0&0&24\n\\end{array}$$",
+          "title": "Validity of the five three-outcome permutationally invariant Bell inequalities of Aloy–Müller-Rigat–Tura–Fadel",
+          "value": "Uniform validity of these five inequalities would certify classical lower bounds independently of the number of parties in the stated range, giving Bell-nonlocality tests based on summed one- and two-party observables."
+        },
+        "zh": {
+          "statement": "在 $(N,2,3)$ 贝尔场景中，按式 (14)–(18) 定义五个对称化后的观测量\n$$\\begin{aligned}\n\\widetilde P_0&=P_{0\\mid0}+P_{0\\mid1}+P_{1\\mid0}+P_{1\\mid1},\\\\\n\\widetilde P_{00}&=P_{00\\mid00}+P_{00\\mid11}+P_{11\\mid00}+P_{11\\mid11},\\\\\n\\widetilde P_{01}&=P_{01\\mid01}+P_{10\\mid01},\\\\\n\\widetilde P_{10}&=P_{00\\mid01}+P_{11\\mid01},\\\\\n\\widetilde P_{11}&=P_{01\\mid00}+P_{01\\mid11}.\n\\end{aligned}$$\n\n证明或否证，对每个整数 $N>3$ 及满足下述条件的任意有限局域隐藏变量模型，式 (20) 的贝尔不等式\n$$B=\\alpha_1\\widetilde P_0+\\alpha_2\\widetilde P_{00}+\\alpha_3\\widetilde P_{01}+\\alpha_4\\widetilde P_{10}+\\alpha_5\\widetilde P_{11}+\\beta_c\\ge0$$\n对表 III 的每一组系数均成立。\n$$\\begin{array}{c|rrrrrr}\n k&\\alpha_1&\\alpha_2&\\alpha_3&\\alpha_4&\\alpha_5&\\beta_c\\\\\\hline\n 1&1&1&0&-2&0&0\\\\\n 2&1&1&-2&-2&2&0\\\\\n 3&-2&1&2&2&0&4\\\\\n 4&-6&1&4&4&2&12\\\\\n 5&-6&1&4&0&0&24\n\\end{array}$$",
+          "title": "Aloy–Müller-Rigat–Tura–Fadel 的五条三结果置换不变贝尔不等式的有效性",
+          "value": "五条不等式在所述范围内的一致有效性可给出与观测方数目无关的经典下界，从而利用单体和双体观测量的求和检测贝尔非局域性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Albert Aloy",
+          "Guillem Müller-Rigat",
+          "Jordi Tura",
+          "Matteo Fadel"
+        ],
+        "locator": "arXiv:2406.11792v1, §III.A, pp. 5–6, Eqs. (14)–(20), the last paragraph of p. 5 continuing onto p. 6, and Table III (all five rows).",
+        "path": "README.md",
+        "prior_credit": "The four paper authors proposed the five coefficient families. The source points to companion references [35,36] for the validity argument for row #1, and leaves the joint arbitrary-N validity question, including rows #2–#5, open in this version. The cited TrureTuring declaration proves the complete five-row claim for N > 3 in the finite local hidden-variable formulation.",
+        "revision": "e9f32e8baeae33492273c35eb5df45f8b3e55987",
+        "sha256": "75bac5e85a7a44c63efa9730880a9dc763344d8990e183fbe25190ec7d4801fe"
+      },
+      "state": "preparing",
+      "target_digest": "91290fdd3fdcc1e1cc4af858d037946db341a13f4a3b867f5b5349c4da63d4bb"
+    }
+  }
 }
